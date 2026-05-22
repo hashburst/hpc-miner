@@ -1,0 +1,6 @@
+# HPC Miner — dipendenze dirette
+# Genera requirements.lock con:
+#   scripts/lock_requirements.sh
+
+requests>=2.31.0
+PyYAML>=6.0.1

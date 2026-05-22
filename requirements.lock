@@ -1,0 +1,11 @@
+# QUESTO FILE È GENERATO AUTOMATICAMENTE — non modificare manualmente
+# Rigenera con: scripts/lock_requirements.sh
+#
+# Placeholder: esegui scripts/lock_requirements.sh per generare
+# il file reale con hash SHA256 per ogni pacchetto.
+#
+# Esempio del formato atteso (generato da pip-compile --generate-hashes):
+#
+# requests==2.31.0 \
+#     --hash=sha256:58cd2187423839... \
+#     --hash=sha256:942c5a758f98d...

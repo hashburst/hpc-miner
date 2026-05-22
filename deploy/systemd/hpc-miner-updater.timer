@@ -1,0 +1,12 @@
+[Unit]
+Description=Run HPC Miner updater periodically
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=6h
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+

@@ -1,0 +1,3 @@
+[Unit]
+Description=HPC Miner target
+Wants=hpc-miner.service hpc-miner-updater.timer

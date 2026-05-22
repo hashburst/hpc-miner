@@ -1,0 +1,36 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: it
+
+  identity:
+    hostname: hpcminer
+    username: worker
+    # Password hash generata con: openssl passwd -6 'changeme'
+    # CAMBIARE in produzione
+    password: "$6$placeholder$CHANGE_THIS_HASH"
+
+  ssh:
+    install-server: true
+    authorized-keys: []    # aggiungere chiavi SSH pubbliche
+    allow-pw: false        # solo SSH key, mai password
+
+  packages:
+    - python3
+    - python3-venv
+    - python3-pip
+    - jq
+    - curl
+    - rsync
+    - pciutils
+    - lshw
+
+  late-commands:
+    # Copia hpc-miner dal dispositivo di provisioning
+    - "mkdir -p /target/opt/hpc-miner"
+    - "curtin in-target --target=/target -- bash -c 'mkdir -p /etc/hpc-miner /var/lib/hpc-miner'"
+    # Installa il servizio firstboot
+    - "cp /cdrom/hpc-miner/deploy/systemd/hpc-miner-firstboot.service /target/etc/systemd/system/"
+    - "curtin in-target --target=/target -- systemctl enable hpc-miner-firstboot.service"

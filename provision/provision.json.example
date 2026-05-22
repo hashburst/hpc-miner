@@ -1,0 +1,10 @@
+{
+  "offline_mode": false,
+  "apikey": "0123456789abcdefghilmnopqrstuvzwxyjk0123",
+  "wallets_override": {
+    "etc": "0x0...",
+    "xmr": "44A...",
+    "rvn": "RAv..."
+  }
+}
+

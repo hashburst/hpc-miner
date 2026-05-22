@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Secrets — mai su git
+/etc/hpc-miner/
+apikey.json
+*.key
+*.pem
+wallets.json
+wallets.env
+
+# macOS
+.DS_Store
+*._.DS_Store
+__MACOSX/
+
+# Backup files
+*.bak
+*.bak.*
+
+# Lock temporanei e log
+*.log
+*.lock.tmp
+
+# Release artifacts (generati da build_release.sh)
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,6 @@
+# manifest.sha256.example
+# Formato: SHA256_HEX  manifest.json
+# Generato da: sha256sum manifest.json > manifest.sha256
+#
+# Esempio:
+a3f1e2d4b5c6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2  manifest.json

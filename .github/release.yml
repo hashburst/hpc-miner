@@ -1,0 +1,43 @@
+name: hbtos-rig-worker-build-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version 0.2.1)"
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate requirements.lock
+        run: |
+          chmod +x scripts/lock_requirements.sh
+          scripts/lock_requirements.sh
+
+      - name: Build release bundle
+        run: |
+          chmod +x scripts/build_release.sh
+          scripts/build_release.sh "${{ inputs.version }}"
+
+      - name: Create GitHub Release + upload artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ inputs.version }}"
+          name: "hpc-miner v${{ inputs.version }}"
+          files: |
+            dist/*
+

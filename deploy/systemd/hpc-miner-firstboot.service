@@ -1,0 +1,12 @@
+[Unit]
+Description=HPC Miner First Boot Provisioning
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/hpc-miner/scripts/firstboot.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+

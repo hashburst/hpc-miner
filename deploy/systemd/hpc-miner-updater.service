@@ -1,0 +1,9 @@
+[Unit]
+Description=HPC Miner Updater (Online/Offline)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/hpc-miner/scripts/update.sh auto
+

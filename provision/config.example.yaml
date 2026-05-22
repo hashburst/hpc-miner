@@ -1,0 +1,9 @@
+mode: auto
+
+mining:
+  backend: hpc-cryptominer
+  intensity: adaptive
+
+network:
+  offline_allowed: true
+

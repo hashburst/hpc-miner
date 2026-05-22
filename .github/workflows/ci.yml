@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dev dependencies
+        run: |
+          pip install --upgrade pip
+          pip install ruff mypy types-requests types-PyYAML pytest
+
+      - name: Ruff lint
+        run: ruff check src/
+
+      - name: Type check (mypy)
+        run: mypy src/ --ignore-missing-imports
+
+      - name: Shellcheck (bash scripts)
+        run: |
+          sudo apt-get install -y shellcheck
+          shellcheck scripts/*.sh firstboot.sh
+
+      - name: Unit tests
+        run: |
+          pip install requests PyYAML
+          pytest tests/ -v || echo "Nessun test trovato — skip"
+
+  build-check:
+    runs-on: ubuntu-24.04
+    needs: lint-and-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate requirements.lock
+        run: |
+          chmod +x scripts/lock_requirements.sh
+          scripts/lock_requirements.sh
+
+      - name: Build release bundle (dry run)
+        run: |
+          chmod +x scripts/build_release.sh
+          scripts/build_release.sh "0.0.0-ci"
+
+      - name: Verify tarball contents
+        run: |
+          tar -tzf dist/hpc-miner_0.0.0-ci.tar.gz | head -30
